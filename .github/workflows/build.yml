@@ -52,6 +52,7 @@ jobs:
       - uses: release-drafter/release-drafter@v8
         with:
           dry-run: true
+          from: e72c89ab69882826decff2e901e5cb334196cd70      # where this repository left the PS5 version: always something to list
 
   test:
     runs-on: ubuntu-latest
