@@ -14,7 +14,7 @@ SoundCloud, Internetradio, deine MP3-Dateien und die Server in deinem Zuhause, e
 </p>
 
 <p align="center">
-  <img src="docs/img/phone-soundcloud.jpg" width="98%" alt="Das Menü des Radios auf dem Telefon in der Hand der Figur, es läuft ein SoundCloud-Titel">
+  <img src="docs/img/trailer.webp" width="98%" alt="Trailer: SoundCloud, Internetradio, Jellyfin, DLNA und SMB, eingerichtet im Spiel, ohne Hochladen und ohne Textdateien">
 </p>
 
 ## Was es kann

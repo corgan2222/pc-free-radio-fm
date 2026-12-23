@@ -14,7 +14,7 @@ SoundCloud, internet radio, your MP3 files and the servers in your home, set up 
 </p>
 
 <p align="center">
-  <img src="docs/img/phone-soundcloud.jpg" width="98%" alt="The radio's menu on the phone in the character's hand, playing a SoundCloud track">
+  <img src="docs/img/trailer.webp" width="98%" alt="Trailer: no manual uploads, no text files. SoundCloud, internet radio, Jellyfin, DLNA and SMB, set up in the game">
 </p>
 
 ## What it does
