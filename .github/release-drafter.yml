@@ -4,7 +4,7 @@
 #   workflows/autolabeler.yml  labels a pull request from its branch, title and files
 #
 # The version is RADIO_VERSION in src/player/radio_version.h; the workflow hands it over.
-# Syntax: release-drafter v7 (categories with `when`, pre-exclude as category type).
+# Syntax: release-drafter v8 (categories with `when`, pre-exclude as category type).
 
 name-template: 'Free Radio FM for PC v$RESOLVED_VERSION'
 tag-template: 'v$RESOLVED_VERSION'
@@ -40,7 +40,7 @@ categories:
     when:
       label: 'skip-changelog'
 
-change-template: '- $TITLE (#$NUMBER)'
+change-template: '- $CHANGE_TITLE ($CHANGE_REFERENCE)'
 change-title-escapes: '\<*_&'
 no-changes-template: '- Nothing that reaches a user.'
 

@@ -1,7 +1,7 @@
 name: Auto Label
 
 # Labels a pull request from its branch, title and files, by the `autolabeler:` block of .github/release-drafter.yml.
-# release-drafter v7 runs the labelling as an action of its own. pull_request, not pull_request_target: a pull
+# release-drafter v8 runs the labelling as an action of its own. pull_request, not pull_request_target: a pull
 # request from a fork gets no writable token.
 on:
   pull_request:

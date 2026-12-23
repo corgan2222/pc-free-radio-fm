@@ -41,6 +41,18 @@ jobs:
           echo "radio $radio, web page $page"
           [ -n "$radio" ] && [ "$radio" = "$page" ] || { echo "::error::RADIO_VERSION and the marker in web/index.html differ"; exit 1; }
 
+  notes:      # the release notes as a trial, nothing is written: a mistake in their configuration shows in the pull request
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v7
+      - uses: release-drafter/release-drafter@v8
+        with:
+          dry-run: true
+
   test:
     runs-on: ubuntu-latest
     steps:
