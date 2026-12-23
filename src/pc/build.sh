@@ -58,6 +58,7 @@ if [ -n "$P" ] && { [ -e "$P" ] || [ -L "$P" ]; }; then
     else rm -f "$P"; cp $O/FreeRadioFM.asi "$P"; echo "copied to $P"; fi
 fi
 if [ "$1" = menu ]; then    # the menu alone, tests/pc_menu_test.c
+    mkdir -p build/pc/t/menuhome build/pc/t/addhome
     mkdir -p $O/t
     $CC $FLAGS $INC -DRADIO_ONE -DCTL=$([ "$O" = build/pc ] && echo 9181 || echo 9281) -static -o $O/menu_test.exe tests/pc_menu_test.c $(ls $O/obj/*.o | grep -v -e /ingame.o -e /plugin.o) $O/faad2/*.o $O/smb2/*.o $LIBS
     exec $O/menu_test.exe $2
