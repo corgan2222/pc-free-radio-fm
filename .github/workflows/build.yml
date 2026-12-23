@@ -80,6 +80,7 @@ jobs:
         with:
           version: ${{ needs.plugin.outputs.version }}
           tag: ${{ env.TAG }}
+          name: Free Radio FM for PC ${{ env.TAG }}
       - uses: actions/download-artifact@v8
         if: steps.out.outputs.yes != 'true'
         with:
