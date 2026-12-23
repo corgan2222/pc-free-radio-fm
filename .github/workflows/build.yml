@@ -111,7 +111,7 @@ jobs:
             echo "::notice::$TAG is out. The next draft comes with a new RADIO_VERSION in src/player/radio_version.h."
             echo "yes=true" >> "$GITHUB_OUTPUT"
           fi
-      - uses: release-drafter/release-drafter@v7
+      - uses: release-drafter/release-drafter@v8
         if: steps.out.outputs.yes != 'true'
         with:
           version: ${{ needs.plugin.outputs.version }}
