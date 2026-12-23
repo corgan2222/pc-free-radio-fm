@@ -1,6 +1,7 @@
 name: Build
 
-# Every push and pull request: the host tests, the plugin and its ZIP, which is kept as an artifact of the run.
+# Every push and pull request: lint, the host tests, the plugin without a warning, its tests on Windows and its ZIP,
+# which is kept as an artifact of the run.
 # On main also the draft of the next release, with notes from .github/release-drafter.yml and that same ZIP. So a draft
 # exists only after the tests passed, and publishing it is all that is left to do by hand (docs/RELEASE.md).
 on:
@@ -17,6 +18,29 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Workflows
+        if: always()
+        uses: docker://rhysd/actionlint:1.7.12
+        with:
+          args: -color
+      - name: Shell scripts
+        if: always()
+        run: git ls-files '*.sh' ':!src/third_party' | xargs shellcheck --severity=warning
+      - name: Python
+        if: always()
+        run: pipx run ruff==0.17.8 check --output-format github .
+      - name: One version everywhere
+        if: always()
+        run: |
+          radio=$(sed -n 's/^#define RADIO_VERSION "\(.*\)"/\1/p' src/player/radio_version.h)
+          page=$(sed -n 's/^<meta name="free-radio-version" content="\([^"]*\)".*/\1/p' web/index.html)
+          echo "radio $radio, web page $page"
+          [ -n "$radio" ] && [ "$radio" = "$page" ] || { echo "::error::RADIO_VERSION and the marker in web/index.html differ"; exit 1; }
+
   test:
     runs-on: ubuntu-latest
     steps:
@@ -42,7 +66,9 @@ jobs:
           msystem: UCRT64
           install: mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-python
       - name: Build
-        run: CC="gcc -std=gnu17" sh src/pc/build.sh
+        run: sh src/pc/build.sh
+        env:
+          CC: gcc -std=gnu17 -Werror
       - name: ZIP
         id: zip
         env:
@@ -50,6 +76,16 @@ jobs:
         run: |
           sh tools/pack.sh dist
           echo "version=$(sed -n 's/^#define RADIO_VERSION "\(.*\)"/\1/p' src/player/radio_version.h | tr -d '\r')" >> "$GITHUB_OUTPUT"
+      - name: Test, one build after the other in one process
+        timeout-minutes: 5
+        run: OUT=build/ci sh src/pc/build.sh reload
+        env:
+          CC: gcc -std=gnu17
+      - name: Test the menu
+        timeout-minutes: 8
+        run: OUT=build/ci sh src/pc/build.sh menu
+        env:
+          CC: gcc -std=gnu17
       - uses: actions/upload-artifact@v7
         with:
           name: FreeRadioFM
@@ -57,7 +93,7 @@ jobs:
           if-no-files-found: error
 
   draft:
-    needs: [test, plugin]
+    needs: [lint, test, plugin]
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:

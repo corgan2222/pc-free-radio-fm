@@ -1,0 +1,11 @@
+# Once a month one pull request with the newer versions of the actions. Nothing a player sees: not in the release notes.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ['*']
+    labels: [dependencies, skip-changelog]

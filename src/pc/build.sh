@@ -40,7 +40,7 @@ for f in src/vip/picture.c src/vip/directory.c src/player/audio_stream.c src/pla
          src/player/soundcloud.c src/player/hls_aac.c src/player/fmp4.c src/player/web.c src/player/netfs.c src/player/jellyfin.c \
          src/player/dlna.c src/pc/posix.c src/pc/system.c src/pc/notice.c src/pc/phone.c src/pc/ingame.c src/pc/plugin.c src/pc/game.c src/pc/icon.c src/pc/phone_tile.c src/pc/phone_screen.c src/pc/curl_winhttp.c \
          src/third_party/minhook/src/buffer.c src/third_party/minhook/src/hook.c src/third_party/minhook/src/trampoline.c src/third_party/minhook/src/hde/hde64.c; do
-    $CC $FLAGS $INC -DRADIO_ONE -c $f -o $O/obj/$(basename $f .c).o &
+    $CC $FLAGS $INC -DRADIO_ONE -c $f -o "$O/obj/$(basename $f .c).o" &
 done
 wait
 [ "$(ls $O/obj/*.o | wc -l)" = 30 ]
@@ -60,15 +60,18 @@ fi
 if [ "$1" = menu ]; then    # the menu alone, tests/pc_menu_test.c
     mkdir -p build/pc/t/menuhome build/pc/t/addhome
     mkdir -p $O/t
-    $CC $FLAGS $INC -DRADIO_ONE -DCTL=$([ "$O" = build/pc ] && echo 9181 || echo 9281) -static -o $O/menu_test.exe tests/pc_menu_test.c $(ls $O/obj/*.o | grep -v -e /ingame.o -e /plugin.o) $O/faad2/*.o $O/smb2/*.o $LIBS
+    CTL=9281; [ "$O" != build/pc ] || CTL=9181
+    OBJ=$(find $O/obj -name '*.o' ! -name ingame.o ! -name plugin.o)
+    $CC $FLAGS $INC -DRADIO_ONE -DCTL=$CTL -static -o $O/menu_test.exe tests/pc_menu_test.c $OBJ $O/faad2/*.o $O/smb2/*.o $LIBS
     exec $O/menu_test.exe $2
 fi
 if [ "$1" = reload ]; then  # one build after the other in one process, tests/pc_reload_test.c
-    [ "$O" = build/pc ] || FLAGS="$FLAGS -DOUT=\"$O\" -DWEB=9280"
-    $CC $FLAGS -o $O/reload_test.exe tests/pc_reload_test.c -lws2_32
+    set --
+    [ "$O" = build/pc ] || set -- "-DOUT=\"$O\"" -DWEB=9280
+    $CC $FLAGS "$@" -o $O/reload_test.exe tests/pc_reload_test.c -lws2_32
     exec $O/reload_test.exe
 fi
 [ "$1" = test ] || exit 0
 $CC $FLAGS "-DOUT=\"$O\"" -o $O/plugin_test.exe tests/pc_plugin_test.c
-rm -rf $O/home $O/stop
+rm -rf "${O:?}/home" "$O/stop"
 $O/plugin_test.exe "$2"

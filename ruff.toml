@@ -1,0 +1,3 @@
+# Mistakes, not style: syntax, names that do not exist or are not used.
+[lint]
+select = ["F", "E9"]
