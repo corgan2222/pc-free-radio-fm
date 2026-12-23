@@ -41,6 +41,19 @@ jobs:
           echo "radio $radio, web page $page"
           [ -n "$radio" ] && [ "$radio" = "$page" ] || { echo "::error::RADIO_VERSION and the marker in web/index.html differ"; exit 1; }
 
+  notes:      # the release notes as a trial, nothing is written: a mistake in their configuration shows in the pull request
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v7
+      - uses: release-drafter/release-drafter@v8
+        with:
+          dry-run: true
+          from: e72c89ab69882826decff2e901e5cb334196cd70      # where this repository left the PS5 version: always something to list
+
   test:
     runs-on: ubuntu-latest
     steps:
@@ -111,7 +124,7 @@ jobs:
             echo "::notice::$TAG is out. The next draft comes with a new RADIO_VERSION in src/player/radio_version.h."
             echo "yes=true" >> "$GITHUB_OUTPUT"
           fi
-      - uses: release-drafter/release-drafter@v7
+      - uses: release-drafter/release-drafter@v8
         if: steps.out.outputs.yes != 'true'
         with:
           version: ${{ needs.plugin.outputs.version }}
