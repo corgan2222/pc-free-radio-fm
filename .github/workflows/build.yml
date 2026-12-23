@@ -1,0 +1,90 @@
+name: Build
+
+# Every push and pull request: the host tests, the plugin and its ZIP, which is kept as an artifact of the run.
+# On main also the draft of the next release, with notes from .github/release-drafter.yml and that same ZIP. So a draft
+# exists only after the tests passed, and publishing it is all that is left to do by hand (docs/RELEASE.md).
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Tools
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq clang binutils python3
+      - run: make -j"$(nproc)" test
+
+  plugin:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: msys2 {0}
+    outputs:
+      version: ${{ steps.zip.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          install: mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-python
+      - name: Build
+        run: CC="gcc -std=gnu17" sh src/pc/build.sh
+      - name: ZIP
+        id: zip
+        env:
+          COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          sh tools/pack.sh dist
+          echo "version=$(sed -n 's/^#define RADIO_VERSION "\(.*\)"/\1/p' src/player/radio_version.h | tr -d '\r')" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: FreeRadioFM
+          path: dist/
+          if-no-files-found: error
+
+  draft:
+    needs: [test, plugin]
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: v${{ needs.plugin.outputs.version }}
+    steps:
+      - name: Is this version out already?
+        id: out
+        run: |
+          if [ "$(gh release view "$TAG" --json isDraft --jq .isDraft 2>/dev/null)" = false ]; then
+            echo "::notice::$TAG is out. The next draft comes with a new RADIO_VERSION in src/player/radio_version.h."
+            echo "yes=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: release-drafter/release-drafter@v7
+        if: steps.out.outputs.yes != 'true'
+        with:
+          version: ${{ needs.plugin.outputs.version }}
+          tag: ${{ env.TAG }}
+      - uses: actions/download-artifact@v8
+        if: steps.out.outputs.yes != 'true'
+        with:
+          name: FreeRadioFM
+          path: dist
+      - name: The ZIP into the draft
+        if: steps.out.outputs.yes != 'true'
+        run: gh release upload "$TAG" --clobber dist/*.zip dist/SHA256SUMS.txt

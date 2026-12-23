@@ -1,14 +1,12 @@
 # Release Drafter keeps the notes of the next release up to date as pull requests are merged.
 #
-#   workflows/release-drafter.yml  rewrites the draft on every push to main
-#   workflows/autolabeler.yml      labels a pull request from its branch, title and files
-#   workflows/release.yml          builds the ELF files when the release is published and attaches them
+#   workflows/build.yml        rewrites the draft on every push to main and attaches the ZIP
+#   workflows/autolabeler.yml  labels a pull request from its branch, title and files
 #
-# The version below is a suggestion. RADIO_VERSION in src/player/radio_version.h is the version that counts:
-# release.yml refuses a release whose tag is not v<RADIO_VERSION>. Edit the tag before publishing when they differ.
-# Syntax: release-drafter v7 (categories with `when`, version resolvers and pre-exclude as category types).
+# The version is RADIO_VERSION in src/player/radio_version.h; the workflow hands it over.
+# Syntax: release-drafter v7 (categories with `when`, pre-exclude as category type).
 
-name-template: 'PS5 Free Radio FM v$RESOLVED_VERSION'
+name-template: 'Free Radio FM for PC v$RESOLVED_VERSION'
 tag-template: 'v$RESOLVED_VERSION'
 
 # `exclusive: true` and the order: a pull request lands under the first heading it matches and under no other.
@@ -42,19 +40,6 @@ categories:
     when:
       label: 'skip-changelog'
 
-  # The radio raises the last digit for every release (0.78, 0.79, ...). Only a pull request labelled `major` or
-  # `minor` proposes a bigger step.
-  - type: 'version-resolver'
-    semver-increment: 'major'
-    when:
-      label: 'major'
-  - type: 'version-resolver'
-    semver-increment: 'minor'
-    when:
-      label: 'minor'
-  - type: 'version-resolver'
-    semver-increment: 'patch'
-
 change-template: '- $TITLE (#$NUMBER)'
 change-title-escapes: '\<*_&'
 no-changes-template: '- Nothing that reaches a user.'
@@ -83,9 +68,6 @@ template: |
 
   ## Install
 
-  Send `auto-mvfg120_custom_0.10.elf` (a build of [ps5-mvfg](https://github.com/Swordpdf/ps5-mvfg) V0.10, for the in-game
-  menu) and then `gta6-free-radio-fm.elf` to the ELF loader of your PS5 on port 9021, or put both into an autoload
-  group of your payload manager in that order. Start GTA VI after ps5-mvfg. The radio replaces a running Free Radio FM
-  of any earlier version. `SHA256SUMS.txt` holds the checksums of every ELF file.
-
-  **Full changelog**: https://github.com/$OWNER/$REPOSITORY/compare/$PREVIOUS_TAG...v$RESOLVED_VERSION
+  You need [VISE](https://github.com/letilav0/VISE). Close the game and extract the ZIP into the folder of your runner,
+  the one that contains `vise_core.dll`. **Home** opens the menu in the game. The
+  [README](https://github.com/$OWNER/$REPOSITORY#installation) shows every step.
