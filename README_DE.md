@@ -1,21 +1,20 @@
-# GTA VI - Free Radio FM für den PC
+<h1 align="center">GTA VI - Free Radio FM für den PC</h1>
 
-Deine eigene Musik im Radio von GTA VI, auf dem PC.<br>
-SoundCloud, Internetradio, deine MP3-Dateien und die Server in deinem Zuhause, eingerichtet im Spiel oder auf einer Webseite.
+<p align="center">Deine eigene Musik im Radio von GTA VI, auf dem PC.<br>
+SoundCloud, Internetradio, deine MP3-Dateien und die Server in deinem Zuhause, eingerichtet im Spiel oder auf einer Webseite.</p>
 
-Das ist die PC-Portierung meiner PS5-Mod [PS5-Free-Radio-FM](https://github.com/corgan2222/PS5-Free-Radio-FM), mit demselben Player, demselben Menü und derselben Webseite.
+<p align="center">Das ist die PC-Portierung meiner PS5-Mod <a href="https://github.com/corgan2222/PS5-Free-Radio-FM">PS5-Free-Radio-FM</a>, mit demselben Player, demselben Menü und derselben Webseite.</p>
 
 <p align="center">
   <a href="https://github.com/corgan2222/pc-free-radio-fm/releases/latest">Download</a> ·
-  <a href="https://corgan2222.github.io/PS5-Free-Radio-FM/">Demo der Webseite</a> ·
+  <a href="https://corgan2222.github.io/pc-free-radio-fm/">Demo der Webseite</a> ·
   <a href="https://github.com/corgan2222/pc-free-radio-fm/issues">Problem melden</a> ·
-  <a href="https://github.com/corgan2222/PS5-Free-Radio-FM">PS5-Version</a>
+  <a href="https://github.com/corgan2222/PS5-Free-Radio-FM">PS5-Version</a> ·
+  <a href="README.md">English</a>
 </p>
 
-English: [README.md](README.md)
-
 <p align="center">
-  <img src="docs/img/phone-soundcloud.jpg" width="80%" alt="Das Menü des Radios auf dem Telefon in der Hand der Figur, es läuft ein SoundCloud-Titel">
+  <img src="docs/img/phone-soundcloud.jpg" width="98%" alt="Das Menü des Radios auf dem Telefon in der Hand der Figur, es läuft ein SoundCloud-Titel">
 </p>
 
 ## Was es kann
@@ -26,10 +25,20 @@ English: [README.md](README.md)
 - Dasselbe Menü öffnest du auch mit einer Taste, dann als Handy am Bildrand.
 - Eine Webseite zum Einrichten, am PC oder auf deinem eigenen Handy.
 
-| Auf dem Telefon im Spiel | Am Bildrand |
-|---|---|
-| <img src="docs/img/phone-browse.jpg" alt="Der Reiter Suchen auf dem Telefon im Spiel: Genres des Senderverzeichnisses"> | <img src="docs/img/overlay.jpg" alt="Das Menü als Handy am rechten Bildrand"> |
-| <img src="docs/img/phone-stations-worldwide.jpg" alt="Sender aus dem Verzeichnis auf dem Telefon im Spiel"> | <img src="docs/img/menu-stations.jpg" width="49%" alt="Der Reiter Sender"> <img src="docs/img/menu-music.jpg" width="49%" alt="Der Reiter Musik mit Titeln von einem DLNA-Server"> |
+### Auf dem Telefon im Spiel
+
+<p align="center">
+  <img src="docs/img/phone-browse.jpg" width="49%" alt="Der Reiter Suchen auf dem Telefon im Spiel: Genres des Senderverzeichnisses">
+  <img src="docs/img/phone-stations-worldwide.jpg" width="49%" alt="Sender aus dem Verzeichnis auf dem Telefon im Spiel">
+</p>
+
+### Am Bildrand
+
+<p align="center">
+  <img src="docs/img/overlay.jpg" width="62%" alt="Das Menü als Handy am rechten Bildrand">
+  <img src="docs/img/menu-stations.jpg" width="17.4%" alt="Der Reiter Sender">
+  <img src="docs/img/menu-music.jpg" width="17.4%" alt="Der Reiter Musik mit Titeln von einem DLNA-Server">
+</p>
 
 ## Musikquellen
 
@@ -84,11 +93,12 @@ Im Radio-Rad, wenn Free Radio FM ausgewählt ist, wechselst du mit **,** und **.
 
 ## Die Webseite
 
-Öffne am PC <http://127.0.0.1:9180>, während das Spiel läuft, oder drücke im Menü **P**.
+Öffne am PC <http://127.0.0.1:9180>, während das Spiel läuft, oder drücke im Menü **P**. Ausprobieren kannst du sie auch ohne Spiel: [Demo mit Beispieldaten](https://corgan2222.github.io/pc-free-radio-fm/).
 
-| SoundCloud | Deine eigene Musik |
-|---|---|
-| <img src="docs/img/web-soundcloud.jpg" alt="Die Webseite mit einem SoundCloud-Titel und der Titelliste"> | <img src="docs/img/web-music.jpg" alt="Die Webseite mit Musik von einem DLNA-Server"> |
+<p align="center">
+  <img src="docs/img/web-soundcloud.jpg" width="49%" alt="Die Webseite mit einem SoundCloud-Titel und der Titelliste">
+  <img src="docs/img/web-music.jpg" width="49%" alt="Die Webseite mit Musik von einem DLNA-Server">
+</p>
 
 **Auf dem Handy:** Öffne die Seite am PC und klicke auf **Mit dem Handy bedienen**, dann auf **Handy verbinden**. Windows fragt einmal um Erlaubnis. Danach scannst du mit der Kamera des Handys einen Code. Das Handy muss im selben WLAN sein wie der PC.
 

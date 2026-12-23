@@ -5261,6 +5261,7 @@ function load() {
   return api("/api/state").then(function (s) { if (s) state = s; }).catch(function () {
     if (demo) return;
     demo = true; state = JSON.parse(JSON.stringify(SAMPLE)); tracks = SAMPLE_TRACKS; scparts = SAMPLE_SCPARTS; $("demo").hidden = false;
+    if (!lsGet("freeradio.style")) setStyle("ember");           /* the demo shows the new style first */
     music = SAMPLE_MUSIC; drawMusic();
     drawSources(SAMPLE_SOURCES); showProgress(SAMPLE_PROGRESS);
   }).then(function () {
