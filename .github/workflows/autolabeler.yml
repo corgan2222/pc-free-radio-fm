@@ -12,6 +12,7 @@ permissions:
 
 jobs:
   auto_label:
+    if: github.actor != 'dependabot[bot]'      # its token cannot label, and its pull requests bring their labels
     runs-on: ubuntu-latest
     permissions:
       # A job's permissions replace the workflow's: contents to read the configuration, pull-requests to label.

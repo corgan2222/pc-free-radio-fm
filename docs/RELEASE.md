@@ -5,6 +5,8 @@
 3. Download the ZIP from the draft on the Releases page and test exactly that file in the game.
 4. Edit the notes if needed, then publish. The next push to `main` rewrites the draft, so edit them last.
 
+Every pull request is checked by the same workflow: the workflows, shell scripts and Python (actionlint, shellcheck, ruff), one version number everywhere, the host tests, a build without a warning, and the tests of reloading and of the menu on Windows. Dependabot brings newer versions of the actions once a month.
+
 The notes list the merged pull requests by their labels. The label comes from the branch: `feature/`, `fix/`, `docs/`, `test/`, `chore/`. `skip-changelog` leaves a pull request out.
 
 ## Changes from the PS5 version
