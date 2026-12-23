@@ -48,7 +48,7 @@
 //   toast-on-bg.ppm and checks what a tick of its bar sends. The Music tab by groups:
 //   ./menu music <covers dir> <out dir>  writes music-albums.png (the groups) and music-album.png (one group open).
 //   Every tab, panel and card with the web page's sample names:  ./menu demo <pictures dir> <out dir>  writes
-//   <view>.pam files (RGBA) of the large view and <view>-classic.pam of the classic one; tools/screenshots.mjs turns
+//   <view>.pam files (RGBA) of the large view and <view>-classic.pam of the classic one; tools/screenshots.mjs of the PS5 version turns
 //   them into the README's pictures.
 //   Each of these in another language: MENU_LANG=<code> in the environment (de, fr, pl, ru, ...; src/player/lang.h).
 //   /data/gta6-free-radio-fm/menu.txt     the menu's own settings, one key=value per line: large=1 the large view,

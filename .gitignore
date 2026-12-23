@@ -14,3 +14,4 @@ SHA256SUMS*
 Thumbs.db
 # Node, should a tool ever install packages
 node_modules/
+dist/
